@@ -1,0 +1,445 @@
+import React, { useRef, useState, useEffect } from 'react';
+import io from 'socket.io-client';
+import API from '../api/axiosInstance';
+
+/**
+ * Whiteboard Component
+ * Real-time collaborative HTML5 canvas whiteboard using Socket.io client.
+ */
+const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
+    const canvasRef = useRef(null);
+    const socketRef = useRef(null);
+    const currentPageRef = useRef(null);
+    const isDrawing = useRef(false);
+    const lastPos = useRef({ x: 0, y: 0 });
+    const chatEndRef = useRef(null);
+
+    const [color, setColor] = useState('#8CA88C');
+    const [size, setSize] = useState(5);
+    const [isEraser, setIsEraser] = useState(false);
+    const [isConnected, setIsConnected] = useState(false);
+    const [pages, setPages] = useState([]);
+    const [currentPageId, setCurrentPageId] = useState(null);
+
+    const colorPresets = [
+        { name: 'Walnut Brown', value: '#2D3748' },
+        { name: 'Antique Gold', value: '#8CA88C' },
+        { name: 'Parchment', value: '#E6E6E6' },
+        { name: 'Cream', value: '#FAFAF8' },
+        { name: 'Ink Black', value: '#FAFAF8' }
+    ];
+
+    const drawGridPattern = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FAFAF8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(198, 172, 143, 0.4)';
+        ctx.lineWidth = 1;
+
+        const gridSize = 40;
+        for (let x = 0; x < canvas.width; x += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+            ctx.stroke();
+        }
+
+        for (let y = 0; y < canvas.height; y += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+            ctx.stroke();
+        }
+    };
+
+    const clearLocalCanvas = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawGridPattern();
+    };
+
+    const drawRemote = (data) => {
+        const canvas = canvasRef.current;
+        if (!canvas || !data) return;
+        const ctx = canvas.getContext('2d');
+
+        const x0 = data.x0 * canvas.width;
+        const y0 = data.y0 * canvas.height;
+        const x1 = data.x1 * canvas.width;
+        const y1 = data.y1 * canvas.height;
+
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.strokeStyle = data.color;
+        ctx.lineWidth = data.size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+    };
+
+    const getCoordinates = (e) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return { x: 0, y: 0 };
+
+        const rect = canvas.getBoundingClientRect();
+        let clientX = 0;
+        let clientY = 0;
+
+        if (e.touches && e.touches.length > 0) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+
+        return {
+            x: ((clientX - rect.left) / rect.width) * canvas.width,
+            y: ((clientY - rect.top) / rect.height) * canvas.height,
+        };
+    };
+
+    const joinPageRoom = (pageId) => {
+        const socket = socketRef.current;
+        if (!socket || !pageId) return;
+        const previousPageId = currentPageRef.current;
+        clearLocalCanvas();
+        if (previousPageId && previousPageId !== pageId) {
+            socket.emit('leave-room', { roomId, pageId: previousPageId });
+        }
+        socket.emit('join-room', { roomId, pageId });
+        currentPageRef.current = pageId;
+    };
+
+    const startDrawing = (e) => {
+        if (e.cancelable) e.preventDefault();
+        isDrawing.current = true;
+        lastPos.current = getCoordinates(e);
+    };
+
+    const draw = (e) => {
+        if (!isDrawing.current) return;
+        if (e.cancelable) e.preventDefault();
+
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const currentPos = getCoordinates(e);
+        const brushColor = isEraser ? '#FAFAF8' : color;
+
+        ctx.beginPath();
+        ctx.moveTo(lastPos.current.x, lastPos.current.y);
+        ctx.lineTo(currentPos.x, currentPos.y);
+        ctx.strokeStyle = brushColor;
+        ctx.lineWidth = isEraser ? size * 4 : size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        if (socketRef.current && socketRef.current.connected) {
+            socketRef.current.emit('drawing', {
+                roomId,
+                pageId: currentPageId,
+                x0: lastPos.current.x / canvas.width,
+                y0: lastPos.current.y / canvas.height,
+                x1: currentPos.x / canvas.width,
+                y1: currentPos.y / canvas.height,
+                color: brushColor,
+                size: isEraser ? size * 4 : size,
+            });
+        }
+
+        lastPos.current = currentPos;
+    };
+
+    const stopDrawing = () => {
+        isDrawing.current = false;
+    };
+
+    const handleClearCanvas = () => {
+        if (window.confirm('Are you sure you want to clear the whiteboard for everyone?')) {
+            clearLocalCanvas();
+            if (socketRef.current && socketRef.current.connected) {
+                socketRef.current.emit('clear-canvas', { roomId, pageId: currentPageId });
+            }
+        }
+    };
+
+    useEffect(() => {
+        const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5001';
+        const socket = io(socketUrl, {
+            transports: ['websocket', 'polling'],
+        });
+
+        socketRef.current = socket;
+
+        socket.on('connect', () => {
+            setIsConnected(true);
+            if (currentPageRef.current) {
+                socket.emit('join-room', { roomId, pageId: currentPageRef.current });
+            }
+        });
+
+        socket.on('disconnect', () => {
+            setIsConnected(false);
+        });
+
+        socket.on('drawing', drawRemote);
+        socket.on('load-whiteboard', (payload) => {
+            try {
+                clearLocalCanvas();
+                const strokes = payload && payload.strokes ? payload.strokes : [];
+                strokes.forEach(drawRemote);
+            } catch (err) {
+                console.error('Failed to render loaded whiteboard:', err);
+            }
+        });
+        socket.on('clear-canvas', clearLocalCanvas);
+
+        return () => {
+            socket.off('drawing', drawRemote);
+            socket.off('load-whiteboard');
+            socket.off('clear-canvas', clearLocalCanvas);
+            socket.disconnect();
+        };
+    }, [roomId]);
+
+    useEffect(() => {
+        const loadPages = async () => {
+            try {
+                const res = await API.get(`/whiteboard/${roomId}/pages`);
+                const list = res.data.pages || [];
+                if (list.length > 0) {
+                    setPages(list);
+                    setCurrentPageId(list[0].pageId);
+                } else {
+                    const createRes = await API.post(`/whiteboard/${roomId}/pages`, { title: 'Page 1' });
+                    const newPage = { pageId: createRes.data.pageId, title: createRes.data.title };
+                    setPages([newPage]);
+                    setCurrentPageId(newPage.pageId);
+                }
+            } catch (err) {
+                console.error('Failed to load/create pages:', err);
+            }
+        };
+
+        loadPages();
+    }, [roomId]);
+
+    useEffect(() => {
+        if (!currentPageId) return;
+        joinPageRoom(currentPageId);
+
+        const loadPage = async () => {
+            try {
+                const res = await API.get(`/whiteboard/${roomId}/pages/${currentPageId}`);
+                clearLocalCanvas();
+                const strokes = res.data.strokes || [];
+                strokes.forEach(drawRemote);
+            } catch (err) {
+                console.error('Failed to fetch page strokes:', err);
+            }
+        };
+
+        loadPage();
+    }, [currentPageId, roomId]);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        canvas.width = 1600;
+        canvas.height = 900;
+        drawGridPattern();
+    }, []);
+
+    return (
+        <div className="bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-4 sm:p-6 shadow-xl w-full flex flex-col space-y-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                    <h2 className="text-xl font-bold text-[#FAFAF8] flex items-center gap-2">
+                        🎨 Shared Collaboration Whiteboard
+                    </h2>
+                    <p className="text-xs text-[#8CA88C] mt-0.5">
+                        Room: <strong className="text-[#E6E6E6] font-semibold">{roomId}</strong>
+                    </p>
+                </div>
+                <div className="flex items-center space-x-2 flex-wrap">
+                    <select
+                        value={currentPageId || ''}
+                        onChange={(e) => {
+                            clearLocalCanvas();
+                            setCurrentPageId(e.target.value);
+                        }}
+                        className="bg-[#FAFAF8] border border-[#8CA88C] text-sm rounded px-2 py-1"
+                    >
+                        {pages.map((p) => (
+                            <option key={p.pageId} value={p.pageId}>
+                                {p.title || p.pageId}
+                            </option>
+                        ))}
+                    </select>
+                    <button
+                        onClick={async () => {
+                            try {
+                                const res = await API.post(`/whiteboard/${roomId}/pages`, { title: `Page ${pages.length + 1}` });
+                                const newPage = { pageId: res.data.pageId, title: res.data.title };
+                                setPages((prev) => [...prev, newPage]);
+                                setCurrentPageId(newPage.pageId);
+                            } catch (err) {
+                                console.error('Failed to create page:', err);
+                            }
+                        }}
+                        className="px-3 py-1 bg-[#8CA88C] text-[#FAFAF8] rounded text-sm"
+                    >
+                        + New Page
+                    </button>
+                    <button
+                        onClick={async () => {
+                            if (!currentPageId) return;
+                            if (!window.confirm('Delete this page? This cannot be undone.')) return;
+                            const socket = socketRef.current;
+                            if (socket) {
+                                socket.emit('leave-room', { roomId, pageId: currentPageId });
+                            }
+                            try {
+                                await API.delete(`/whiteboard/${roomId}/pages/${currentPageId}`);
+                                const updated = pages.filter((p) => p.pageId !== currentPageId);
+                                if (updated.length > 0) {
+                                    setPages(updated);
+                                    setCurrentPageId(updated[0].pageId);
+                                } else {
+                                    const createRes = await API.post(`/whiteboard/${roomId}/pages`, { title: 'Page 1' });
+                                    const newPage = { pageId: createRes.data.pageId, title: createRes.data.title };
+                                    setPages([newPage]);
+                                    setCurrentPageId(newPage.pageId);
+                                }
+                            } catch (err) {
+                                console.error('Failed to delete page:', err);
+                            }
+                        }}
+                        className="px-3 py-1 bg-[#E53E3E] text-[#FAFAF8] rounded text-sm"
+                    >
+                        Delete Page
+                    </button>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-[#8CA88C] animate-pulse' : 'bg-[#2D3748]'}`} />
+                    <span className="text-xs text-[#E6E6E6] font-medium">
+                        {isConnected ? 'Sync Connected' : 'Connecting Sync...'}
+                    </span>
+                </div>
+            </div>
+
+            <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-[#FAFAF8] border border-[#8CA88C] shadow-inner">
+                <canvas
+                    ref={canvasRef}
+                    onMouseDown={startDrawing}
+                    onMouseMove={draw}
+                    onMouseUp={stopDrawing}
+                    onMouseLeave={stopDrawing}
+                    onTouchStart={startDrawing}
+                    onTouchMove={draw}
+                    onTouchEnd={stopDrawing}
+                    className="w-full h-full cursor-crosshair block"
+                />
+            </div>
+
+            <div className="bg-[#FAFAF8] border border-[#8CA88C] rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mr-1">
+                        Brush Colors:
+                    </span>
+                    {colorPresets.map((preset, idx) => (
+                        <button
+                            key={preset.name || `${preset.value}-${idx}`}
+                            onClick={() => {
+                                setColor(preset.value);
+                                setIsEraser(false);
+                            }}
+                            className={`w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer ${color === preset.value && !isEraser
+                                ? 'scale-110 border-[#FAFAF8] shadow-lg'
+                                : 'border-[#8CA88C]'
+                                }`}
+                            style={{ backgroundColor: preset.value }}
+                            title={preset.name}
+                        />
+                    ))}
+
+                    {/* Custom RGB Color Picker */}
+                    <div className="flex items-center gap-1.5 ml-2 border-l border-[#8CA88C]/40 pl-3">
+                        <span className="text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mr-1">
+                            Custom:
+                        </span>
+                        <input
+                            type="color"
+                            value={color}
+                            onChange={(e) => {
+                                setColor(e.target.value);
+                                setIsEraser(false);
+                            }}
+                            className="w-8 h-8 rounded-lg cursor-pointer border border-[#8CA88C] p-0.5 bg-transparent transition-transform hover:scale-105"
+                            title="Choose custom color"
+                        />
+                    </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-5 w-full md:w-auto justify-between md:justify-start">
+                    <div className="flex items-center bg-[#2D3748] border border-[#8CA88C] rounded-lg p-0.5 space-x-1">
+                        <button
+                            onClick={() => setIsEraser(false)}
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${!isEraser ? 'bg-[#8CA88C] text-[#FAFAF8] shadow-sm' : 'text-[#8CA88C] hover:text-[#E6E6E6]'
+                                }`}
+                        >
+                            ✏️ Pen
+                        </button>
+                        <button
+                            onClick={() => setIsEraser(true)}
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${isEraser ? 'bg-[#8CA88C] text-[#FAFAF8] shadow-sm' : 'text-[#8CA88C] hover:text-[#E6E6E6]'
+                                }`}
+                        >
+                            🧽 Eraser
+                        </button>
+                    </div>
+
+                    <div className="flex items-center space-x-3 flex-1 md:flex-none">
+                        <span className="text-xs font-semibold text-[#8CA88C] uppercase tracking-wider">
+                            Size:
+                        </span>
+                        <input
+                            type="range"
+                            min="1"
+                            max="25"
+                            value={size}
+                            onChange={(e) => setSize(parseInt(e.target.value, 10))}
+                            className="w-24 md:w-32 accent-[#8CA88C] cursor-pointer h-1.5 bg-[#8CA88C] rounded-lg appearance-none"
+                        />
+                        <span className="text-xs text-[#E6E6E6] font-mono w-5">
+                            {size}px
+                        </span>
+                    </div>
+                </div>
+
+                <div className="flex space-x-2">
+                    <button
+                        onClick={handleClearCanvas}
+                        className="px-4 py-2 bg-[#2D3748]/30 hover:bg-[#2D3748]/60 border border-[#2D3748] text-[#E6E6E6] rounded-lg text-xs font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+                        title="Clear whiteboard for everyone in the room"
+                    >
+                        🗑️ Clear Canvas
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    );
+};
+
+export default Whiteboard;
+

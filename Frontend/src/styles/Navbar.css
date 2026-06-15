@@ -1,0 +1,51 @@
+.nav-blur-container{
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.9);
+    border-bottom:1px solid var(--border-color);
+    transition:all .3s ease;
+}
+
+.nav-link-underline{
+    position:relative;
+    transition:.3s;
+}
+
+.nav-link-underline:hover{
+    color:var(--color-primary);
+}
+
+.nav-link-underline::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-4px;
+    background:var(--color-primary);
+    transition:.3s;
+}
+
+.nav-link-underline:hover::after{
+    width:100%;
+}
+
+.nav-link-active{
+    color:var(--color-primary);
+    font-weight:600;
+}
+
+#mobile-menu{
+    background:white;
+    border:1px solid var(--border-color);
+    border-radius:12px;
+    animation:slideDown .25s ease;
+}
+
+.profile-avatar-glow{
+    transition:.3s;
+}
+
+.profile-avatar-glow:hover{
+    transform:scale(1.05);
+}

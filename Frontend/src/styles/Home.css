@@ -1,0 +1,37 @@
+.hero-mesh-grid{
+    background-size:50px 50px;
+    background-image:
+    linear-gradient(to right, rgba(124,154,146,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124,154,146,0.08) 1px, transparent 1px);
+}
+
+.bg-glow-spot{
+    filter:blur(100px);
+    opacity:.15;
+    background:radial-gradient(circle,var(--color-primary),var(--color-accent));
+}
+
+.landing-feature-card{
+    background:white;
+    border:1px solid var(--border-color);
+    border-radius:16px;
+    transition:.3s ease;
+}
+
+.landing-feature-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+@keyframes logoFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+.animate-logo-float{
+    animation:logoFloat 4s infinite ease-in-out;
+}

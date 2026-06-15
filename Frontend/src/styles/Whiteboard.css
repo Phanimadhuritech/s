@@ -1,0 +1,39 @@
+.whiteboard-frame{
+    background:white;
+    border-radius:16px;
+    border:1px solid var(--border-color);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.whiteboard-slider{
+    -webkit-appearance:none;
+    appearance:none;
+    height:6px;
+    border-radius:999px;
+    background:var(--color-accent);
+}
+
+.whiteboard-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:var(--color-primary);
+    cursor:pointer;
+}
+
+.whiteboard-slider::-webkit-slider-thumb:hover{
+    transform:scale(1.1);
+}
+
+.tool-btn-active{
+    background:var(--color-primary);
+    color:white;
+    border-radius:8px;
+}
+
+.color-circle-active{
+    outline:2px solid var(--color-primary);
+    outline-offset:2px;
+}

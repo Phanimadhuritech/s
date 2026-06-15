@@ -1,0 +1,14 @@
+CAPSTON PROJECT:-
+                                        BLOG APP
+
+                                      Types Of Roles 
+-AUTHOR                                  -USER                       -ADMIN
+ |registration                           |registration               |login
+ |login                                  |login                      |view articles
+ |add article                            |view articles              |block and activate user
+ |view articles                          |write articles 
+ |edit and delete articles 
+
+resources:
+ database schema design (MySQL java mongodb python) currently we are using mongodb 
+ 3 apis we need author api, user api and admin api.

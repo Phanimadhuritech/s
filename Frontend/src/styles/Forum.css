@@ -1,0 +1,59 @@
+.forum-thread-card{
+    background:white;
+    border:1px solid var(--border-color);
+    border-radius:14px;
+    transition:.3s;
+}
+
+.forum-thread-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.vote-btn-transition{
+    transition:.2s;
+}
+
+.vote-arrow-up:hover{
+    color:var(--color-success);
+}
+
+.vote-arrow-down:hover{
+    color:var(--color-danger);
+}
+
+.reply-card-highlight{
+    position:relative;
+    overflow:hidden;
+}
+
+.reply-card-highlight::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:4px;
+    height:100%;
+    background:var(--color-primary);
+    opacity:0;
+    transition:.3s;
+}
+
+.reply-card-highlight:hover::before{
+    opacity:1;
+}
+
+@keyframes modalZoom{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.modal-scale-animation{
+    animation:modalZoom .25s ease;
+}

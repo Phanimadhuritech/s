@@ -1,0 +1,37 @@
+DATA STRUCTURES PROGRAMS
+
+1. Array Operations
+   - Search
+   - Insert
+   - Delete
+   - Traverse
+
+2. Linked List
+   - Singly Linked List
+   - Doubly Linked List
+   - Circular Linked List
+
+3. Stack Operations
+   - Push
+   - Pop
+   - Peek
+   - Parenthesis Matching
+
+4. Queue Operations
+   - Enqueue
+   - Dequeue
+   - Circular Queue
+
+5. Tree Traversal
+   - In-order
+   - Pre-order
+   - Post-order
+   - Level-order
+
+6. Graph Algorithms
+   - BFS (Breadth-First Search)
+   - DFS (Depth-First Search)
+   - Dijkstra's Algorithm
+   - Floyd-Warshall Algorithm
+
+This is a comprehensive collection of Data Structures programs for educational purposes.
