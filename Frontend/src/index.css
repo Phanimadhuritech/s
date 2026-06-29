@@ -1,10 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --color-navbar: #A53860;
+  --color-hero: #F9DBBD;
+  --color-primary: #A53860;
+  --color-hover: #450920;
+  --color-link: #DA627D;
+  --color-badge: #FFA5AB;
+  --color-footer: #450920;
+  --color-primary-hover: #450920;
+}
+
 /* Custom Styles */
 @import "./styles/Global.css";
 @import "./styles/Navbar.css";
 @import "./styles/Home.css";
 @import "./styles/Forum.css";
 @import "./styles/Whiteboard.css";
-

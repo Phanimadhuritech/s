@@ -68,39 +68,39 @@ const ForgotPassword = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#FAFAF8] px-4 py-12 sm:px-6 lg:px-8">
-            <div className="max-w-md w-full space-y-8 bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="min-h-screen flex items-center justify-center bg-[#CFCFEA] px-4 py-12 sm:px-6 lg:px-8">
+            <div className="max-w-md w-full space-y-8 bg-white border border-[#E7E7F3] rounded-2xl p-6 sm:p-8 shadow-md">
                 <div className="text-center">
-                    <h2 className="text-3xl font-extrabold bg-gradient-to-r from-[#8CA88C] to-[#E6E6E6] bg-clip-text text-transparent">
+                    <h2 className="text-3xl font-extrabold text-[#2A2C24]">
                         Reset Password
                     </h2>
-                    <p className="mt-2 text-sm text-[#8CA88C]">
+                    <p className="mt-2 text-sm text-[#575A4B] font-semibold">
                         Enter your account email and choose a new password
                     </p>
                 </div>
 
                 {validationError && (
-                    <div className="bg-[#8CA88C]/40 border border-[#8CA88C]/80 text-[#E6E6E6] px-4 py-3 rounded-lg text-sm role-alert">
-                        <strong>Validation error:</strong> {validationError}
+                    <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm role-alert">
+                        <strong>⚠️ Validation error:</strong> {validationError}
                     </div>
                 )}
 
                 {apiError && (
-                    <div className="bg-[#2D3748]/40 border border-[#2D3748]/80 text-[#E6E6E6] px-4 py-3 rounded-lg text-sm role-alert">
-                        <strong>Error:</strong> {apiError}
+                    <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm role-alert">
+                        <strong>❌ Error:</strong> {apiError}
                     </div>
                 )}
 
                 {successMessage && (
-                    <div className="bg-[#8CA88C]/40 border border-[#8CA88C]/80 text-[#E6E6E6] px-4 py-3 rounded-lg text-sm role-alert">
-                        <strong>Success:</strong> {successMessage}
+                    <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm role-alert">
+                        <strong>✅ Success:</strong> {successMessage}
                     </div>
                 )}
 
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
                     <div className="space-y-4 rounded-md shadow-sm">
                         <div>
-                            <label htmlFor="reset-email" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                            <label htmlFor="reset-email" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
                                 Email Address
                             </label>
                             <input
@@ -112,13 +112,13 @@ const ForgotPassword = () => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 disabled={loading}
-                                className="appearance-none relative block w-full px-3 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
+                                className="appearance-none relative block w-full px-3 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
                                 placeholder="name@university.edu"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="new-password" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                            <label htmlFor="new-password" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
                                 New Password
                             </label>
                             <input
@@ -130,13 +130,13 @@ const ForgotPassword = () => {
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
                                 disabled={loading}
-                                className="appearance-none relative block w-full px-3 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
+                                className="appearance-none relative block w-full px-3 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
                                 placeholder="Min. 6 characters"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="confirm-new-password" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                            <label htmlFor="confirm-new-password" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
                                 Confirm New Password
                             </label>
                             <input
@@ -148,7 +148,7 @@ const ForgotPassword = () => {
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 disabled={loading}
-                                className="appearance-none relative block w-full px-3 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
+                                className="appearance-none relative block w-full px-3 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] focus:z-10 sm:text-sm disabled:opacity-50 transition-colors"
                                 placeholder="Re-enter new password"
                             />
                         </div>
@@ -158,7 +158,7 @@ const ForgotPassword = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-lg text-[#FAFAF8] bg-[#8CA88C] hover:bg-[#2D3748] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8CA88C] disabled:opacity-50 transition-colors cursor-pointer shadow-lg shadow-[#FAFAF8]/20"
+                            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-[#816C61] hover:bg-[#575A4B] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#816C61] disabled:opacity-50 transition-colors cursor-pointer shadow-md shadow-[#816C61]/10"
                         >
                             {loading ? 'Resetting Password...' : 'Reset Password'}
                         </button>
@@ -166,9 +166,9 @@ const ForgotPassword = () => {
                 </form>
 
                 <div className="text-center pt-2">
-                    <p className="text-xs sm:text-sm text-[#8CA88C]">
+                    <p className="text-xs sm:text-sm text-[#575A4B]">
                         Remembered your password?{' '}
-                        <Link to="/login" className="font-semibold text-[#8CA88C] hover:text-[#E6E6E6] transition-colors">
+                        <Link to="/login" className="font-bold text-[#816C61] hover:text-[#575A4B] transition-colors">
                             Sign in here
                         </Link>
                     </p>
@@ -179,4 +179,3 @@ const ForgotPassword = () => {
 };
 
 export default ForgotPassword;
-

@@ -66,27 +66,27 @@ const ChatBox = ({ roomId }) => {
     };
 
     return (
-        <div className="bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-4 shadow-md text-[#FAFAF8]">
+        <div className="bg-white border border-[#E7E7F3] rounded-2xl p-4 shadow-md text-[#2A2C24]">
             <div className="flex items-center justify-between mb-3">
                 <div>
                     <h2 className="text-sm font-bold">Study Room Chat</h2>
-                    <p className="text-xs text-[#8CA88C]">Chat while you collaborate in this room.</p>
+                    <p className="text-xs text-[#575A4B]">Chat while you collaborate in this room.</p>
                 </div>
-                <span className="text-[11px] uppercase tracking-wider text-[#8CA88C]">
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${isConnected ? 'text-green-600' : 'text-slate-400'}`}>
                     {isConnected ? 'Live' : 'Offline'}
                 </span>
             </div>
 
-            <div className="h-52 overflow-y-auto rounded-2xl bg-[#1A202C] border border-[#8CA88C]/30 p-3 space-y-2 text-sm">
+            <div className="h-52 overflow-y-auto rounded-2xl bg-[#F8F8FD] border border-[#E7E7F3] p-3 space-y-2 text-sm">
                 {chatMessages.length === 0 ? (
-                    <div className="text-xs text-[#8CA88C]">No messages yet. Start the conversation.</div>
+                    <div className="text-xs text-[#575A4B]/60">No messages yet. Start the conversation.</div>
                 ) : (
                     chatMessages.map((msg, idx) => (
                         <div
                             key={`${msg.timestamp || idx}-${idx}`}
-                            className={`rounded-2xl p-2 max-w-[85%] ${msg.self ? 'bg-[#8CA88C]/25 ml-auto text-[#FAFAF8]' : 'bg-[#FAFAF8]/10 text-[#E6E6E6]'}`}
+                            className={`rounded-2xl p-2.5 max-w-[85%] ${msg.self ? 'bg-[#816C61]/10 border border-[#816C61]/20 ml-auto text-[#2A2C24]' : 'bg-white border border-[#E7E7F3] text-[#575A4B]'}`}
                         >
-                            <div className="flex items-center justify-between gap-2 text-[11px] text-[#8CA88C] mb-1">
+                            <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400 mb-1 font-semibold">
                                 <span>{msg.self ? 'You' : msg.sender || 'Student'}</span>
                                 <span>{new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                             </div>
@@ -109,11 +109,11 @@ const ChatBox = ({ roomId }) => {
                         }
                     }}
                     placeholder="Type a message..."
-                    className="flex-1 rounded-2xl border border-[#8CA88C]/40 bg-[#FAFAF8] text-[#2D3748] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#8CA88C]"
+                    className="flex-1 rounded-2xl border border-[#E7E7F3] bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#816C61]"
                 />
                 <button
                     onClick={sendChatMessage}
-                    className="rounded-2xl bg-[#8CA88C] text-[#FAFAF8] px-4 py-2 text-sm font-semibold hover:bg-[#7ca479] transition-colors"
+                    className="rounded-2xl bg-[#816C61] text-white px-4 py-2 text-sm font-bold hover:bg-[#575A4B] transition-colors cursor-pointer"
                 >
                     Send
                 </button>

@@ -188,10 +188,10 @@ const Forum = () => {
                 {/* Header Panel */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-[#2D3748]">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
                             Student Forums
                         </h1>
-                        <p className="text-xs sm:text-sm text-[#8CA88C] mt-1">
+                        <p className="text-xs sm:text-sm text-[#DA627D] mt-1 font-semibold">
                             Ask questions, seek help for homework, and share guides with fellow students.
                         </p>
                     </div>
@@ -199,7 +199,7 @@ const Forum = () => {
                     {!activePostId && (
                         <button
                             onClick={() => setIsCreateModalOpen(true)}
-                            className="px-5 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#FAFAF8] rounded-lg text-sm font-semibold transition-all shadow-md cursor-pointer whitespace-nowrap"
+                            className="px-5 py-2.5 bg-[#A53860] hover:bg-[#450920] text-white rounded-lg text-sm font-bold transition-all shadow-md cursor-pointer whitespace-nowrap"
                         >
                             + Ask a Question
                         </button>
@@ -207,7 +207,7 @@ const Forum = () => {
                 </div>
 
                 {error && (
-                    <div className="bg-[#2D3748]/40 border border-[#2D3748]/80 text-[#E6E6E6] px-4 py-3 rounded-lg text-sm">
+                    <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
                         {error}
                     </div>
                 )}
@@ -215,7 +215,7 @@ const Forum = () => {
                 {/* Loading indicator */}
                 {loading && !activePostId ? (
                     <div className="flex justify-center items-center py-24">
-                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#8CA88C]" />
+                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#A53860]" />
                     </div>
                 ) : activePostId ? (
 
@@ -224,63 +224,63 @@ const Forum = () => {
                     /* ========================================================================= */
                     detailLoading || !activePost ? (
                         <div className="flex justify-center items-center py-24">
-                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#8CA88C]" />
+                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#A53860]" />
                         </div>
                     ) : (
                         <div className="space-y-6">
                             {/* Back link */}
                             <button
                                 onClick={handleBackToList}
-                                className="inline-flex items-center text-xs font-semibold text-[#8CA88C] hover:text-[#FAFAF8] transition-colors cursor-pointer"
+                                className="inline-flex items-center text-xs font-bold text-[#DA627D] hover:text-[#A53860] transition-colors cursor-pointer"
                             >
                                 &larr; Back to discussion list
                             </button>
 
                             {/* Detailed Thread Card */}
-                            <div className="bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+                            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-md">
                                 <div>
                                     {/* Author & Date */}
-                                    <div className="flex items-center space-x-2.5 text-xs text-[#8CA88C] mb-3">
-                                        <div className="w-6 h-6 rounded-full bg-[#2D3748] text-[#E6E6E6] border border-[#8CA88C]/60 flex items-center justify-center font-bold text-xs">
+                                    <div className="flex items-center space-x-2.5 text-xs text-slate-500 mb-3">
+                                        <div className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 border border-slate-300 flex items-center justify-center font-bold text-xs">
                                             {activePost.author?.name ? activePost.author.name[0].toUpperCase() : 'U'}
                                         </div>
-                                        <span className="font-semibold text-[#E6E6E6]">{activePost.author?.name || 'Anonymous'}</span>
+                                        <span className="font-bold text-slate-800">{activePost.author?.name || 'Anonymous'}</span>
                                         <span>•</span>
                                         <span>Posted {new Date(activePost.createdAt).toLocaleString()}</span>
                                     </div>
 
                                     {/* Title */}
-                                    <h2 className="text-xl sm:text-2xl font-bold text-[#FAFAF8] leading-snug">
+                                    <h2 className="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
                                         {activePost.title}
                                     </h2>
                                 </div>
 
                                 {/* Content Body */}
-                                <p className="text-[#E6E6E6] text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
+                                <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
                                     {activePost.content}
                                 </p>
 
                                 {/* Tags list */}
-                                <div className="flex flex-wrap gap-2 pt-2 border-t border-[#8CA88C]">
+                                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                                     {activePost.tags?.map((tag, i) => (
-                                        <span key={i} className="text-xs font-medium bg-[#2D3748]/40 text-[#E6E6E6] border border-[#8CA88C]/40 px-2.5 py-1 rounded">
+                                        <span key={i} className="text-xs font-semibold bg-[#FFA5AB]/15 text-[#DA627D] border border-[#FFA5AB]/30 px-2.5 py-1 rounded">
                                             #{tag}
                                         </span>
                                     ))}
                                 </div>
 
                                 {/* Score & Votes controls */}
-                                <div className="flex items-center space-x-3 bg-[#FAFAF8]/40 w-fit p-1 border border-[#8CA88C]/60 rounded-xl">
+                                <div className="flex items-center space-x-3 bg-slate-50 w-fit p-1 border border-slate-200 rounded-xl">
                                     <button
                                         onClick={() => handlePostVote(activePost._id, 'upvote')}
-                                        className="p-2 text-[#8CA88C] hover:text-[#8CA88C] hover:bg-[#2D3748] rounded-lg transition-colors cursor-pointer"
+                                        className="p-2 text-[#A53860] hover:bg-[#A53860]/10 rounded-lg transition-colors cursor-pointer font-bold"
                                     >
                                         👍 Upvote ({activePost.upvotes?.length || 0})
                                     </button>
-                                    <span className="text-[#FAFAF8]">|</span>
+                                    <span className="text-slate-300">|</span>
                                     <button
                                         onClick={() => handlePostVote(activePost._id, 'downvote')}
-                                        className="p-2 text-[#8CA88C] hover:text-[#E6E6E6] hover:bg-[#2D3748] rounded-lg transition-colors cursor-pointer"
+                                        className="p-2 text-slate-505 hover:text-[#450920] hover:bg-[#450920]/10 rounded-lg transition-colors cursor-pointer font-bold"
                                     >
                                         👎 Downvote ({activePost.downvotes?.length || 0})
                                     </button>
@@ -289,27 +289,27 @@ const Forum = () => {
 
                             {/* Replies List Section */}
                             <div className="space-y-4">
-                                <h3 className="text-lg font-bold text-[#E6E6E6]">
+                                <h3 className="text-lg font-bold text-slate-800">
                                     Responses ({activePost.answers?.length || 0})
                                 </h3>
 
                                 {activePost.answers?.length === 0 ? (
-                                    <div className="bg-[#2D3748]/30 border border-[#8CA88C]/50 rounded-xl p-8 text-center text-[#8CA88C] text-sm">
+                                    <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500 text-sm shadow-sm">
                                         No replies yet. Be the first to answer this question!
                                     </div>
                                 ) : (
                                     <div className="space-y-4">
                                         {activePost.answers.map((reply, i) => (
-                                            <div key={i} className="bg-[#2D3748] border border-[#8CA88C]/80 rounded-xl p-5 shadow-sm space-y-3">
-                                                <div className="flex items-center space-x-2 text-xs text-[#8CA88C]">
-                                                    <div className="w-5 h-5 rounded-full bg-[#FAFAF8] text-[#8CA88C] border border-[#8CA88C] flex items-center justify-center font-bold text-[10px]">
+                                            <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                                                <div className="flex items-center space-x-2 text-xs text-slate-500">
+                                                    <div className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 flex items-center justify-center font-bold text-[10px]">
                                                         {reply.author?.name ? reply.author.name[0].toUpperCase() : 'U'}
                                                     </div>
-                                                    <span className="font-medium text-[#E6E6E6]">{reply.author?.name || 'Anonymous'}</span>
+                                                    <span className="font-bold text-slate-700">{reply.author?.name || 'Anonymous'}</span>
                                                     <span>•</span>
                                                     <span>{new Date(reply.createdAt).toLocaleString()}</span>
                                                 </div>
-                                                <p className="text-[#E6E6E6] text-sm leading-relaxed whitespace-pre-wrap">
+                                                <p className="text-slate-600 text-sm leading-relaxed whitespace-pre-wrap">
                                                     {reply.content}
                                                 </p>
                                             </div>
@@ -319,8 +319,8 @@ const Forum = () => {
                             </div>
 
                             {/* New Reply Form */}
-                            <form onSubmit={handleAddReply} className="bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-5 space-y-4">
-                                <label htmlFor="reply" className="block text-sm font-bold text-[#E6E6E6]">
+                            <form onSubmit={handleAddReply} className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
+                                <label htmlFor="reply" className="block text-sm font-bold text-slate-700">
                                     Your Answer
                                 </label>
                                 <textarea
@@ -331,13 +331,13 @@ const Forum = () => {
                                     placeholder="Write your answer, solution, or comment here..."
                                     required
                                     disabled={submitLoading}
-                                    className="w-full px-3.5 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] text-sm disabled:opacity-50 transition-colors"
+                                    className="w-full px-3.5 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A53860] focus:border-[#A53860] text-sm disabled:opacity-50 transition-colors"
                                 />
                                 <div className="flex justify-end">
                                     <button
                                         type="submit"
                                         disabled={submitLoading || !replyText.trim()}
-                                        className="px-5 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#FAFAF8] rounded-lg text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                                        className="px-5 py-2.5 bg-[#A53860] hover:bg-[#450920] text-white rounded-lg text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
                                     >
                                         Post Reply
                                     </button>
@@ -351,10 +351,10 @@ const Forum = () => {
                     /* LISTING VIEW                                                              */
                     /* ========================================================================= */
                     posts.length === 0 ? (
-                        <div className="bg-[#2D3748]/50 border border-[#8CA88C] rounded-2xl py-20 px-4 text-center max-w-xl mx-auto mt-6">
+                        <div className="bg-white border border-slate-200 rounded-2xl py-20 px-4 text-center max-w-xl mx-auto mt-6 shadow-sm">
                             <span className="text-4xl block mb-4">💬</span>
-                            <h3 className="text-lg font-bold text-[#2D3748] mb-1">No Discussions Yet</h3>
-                            <p className="text-sm text-[#2E4A35] leading-relaxed max-w-xs mx-auto">
+                            <h3 className="text-lg font-bold text-slate-800 mb-1">No Discussions Yet</h3>
+                            <p className="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
                                 No questions have been posted yet. Click "+ Ask a Question" above to start the first conversation!
                             </p>
                         </div>
@@ -375,13 +375,13 @@ const Forum = () => {
 
             {/* Create Post Modal */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FAFAF8]/75 backdrop-blur-sm">
-                    <div className="bg-[#2D3748] border border-[#8CA88C] rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
                         <div className="flex justify-between items-center">
-                            <h2 className="text-xl font-bold text-[#FAFAF8]">Ask a Question</h2>
+                            <h2 className="text-xl font-bold text-slate-800">Ask a Question</h2>
                             <button
                                 onClick={() => setIsCreateModalOpen(false)}
-                                className="text-[#8CA88C] hover:text-[#FAFAF8] text-lg font-semibold cursor-pointer"
+                                className="text-slate-400 hover:text-[#A53860] text-lg font-bold cursor-pointer"
                             >
                                 &times;
                             </button>
@@ -390,7 +390,7 @@ const Forum = () => {
                         <form onSubmit={handleCreatePost} className="space-y-5">
                             {/* Title */}
                             <div>
-                                <label htmlFor="modal-title" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                                <label htmlFor="modal-title" className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                                     Question Title
                                 </label>
                                 <input
@@ -401,13 +401,13 @@ const Forum = () => {
                                     placeholder="e.g. How to balance a binary search tree in Java?"
                                     required
                                     disabled={submitLoading}
-                                    className="w-full px-3.5 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] text-sm disabled:opacity-5 transition-colors"
+                                    className="w-full px-3.5 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A53860] focus:border-[#A53860] text-sm disabled:opacity-5 transition-colors"
                                 />
                             </div>
 
                             {/* Content Description */}
                             <div>
-                                <label htmlFor="modal-content" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                                <label htmlFor="modal-content" className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                                     Description / Details
                                 </label>
                                 <textarea
@@ -418,13 +418,13 @@ const Forum = () => {
                                     placeholder="Provide details about your problem, error codes, and what you have tried so far..."
                                     required
                                     disabled={submitLoading}
-                                    className="w-full px-3.5 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] text-sm disabled:opacity-5 transition-colors"
+                                    className="w-full px-3.5 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A53860] focus:border-[#A53860] text-sm disabled:opacity-5 transition-colors"
                                 />
                             </div>
 
                             {/* Tags */}
                             <div>
-                                <label htmlFor="modal-tags" className="block text-xs font-semibold text-[#8CA88C] uppercase tracking-wider mb-2">
+                                <label htmlFor="modal-tags" className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                                     Tags (Comma Separated)
                                 </label>
                                 <input
@@ -434,24 +434,24 @@ const Forum = () => {
                                     onChange={(e) => setNewTags(e.target.value)}
                                     placeholder="e.g. trees, dsa, java, helper"
                                     disabled={submitLoading}
-                                    className="w-full px-3.5 py-3 border border-[#8CA88C] rounded-lg bg-[#FAFAF8] text-[#2D3748] placeholder-[#8CA88C] focus:outline-none focus:ring-2 focus:ring-[#8CA88C] focus:border-[#8CA88C] text-sm disabled:opacity-5 transition-colors"
+                                    className="w-full px-3.5 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#A53860] focus:border-[#A53860] text-sm disabled:opacity-5 transition-colors"
                                 />
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="flex items-center justify-end space-x-4 pt-4 border-t border-[#8CA88C]">
+                            <div className="flex items-center justify-end space-x-4 pt-4 border-t border-slate-100">
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateModalOpen(false)}
                                     disabled={submitLoading}
-                                    className="px-4 py-2 border border-[#8CA88C] hover:border-[#E6E6E6] hover:bg-[#8CA88C] text-[#E6E6E6] rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-50"
+                                    className="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={submitLoading}
-                                    className="px-5 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#FAFAF8] rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-50"
+                                    className="px-5 py-2.5 bg-[#A53860] hover:bg-[#450920] text-white rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50"
                                 >
                                     {submitLoading ? 'Submitting...' : 'Post Question'}
                                 </button>

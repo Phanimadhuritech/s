@@ -1,5 +1,5 @@
 :root {
-    --bg-main: #FCFBFA;
+    --bg-main: #FAFAF8;
     --bg-card: #FFFFFF;
     --bg-hover: #F4F2F7;
     --border-color: #E5E5E5;
@@ -8,10 +8,10 @@
     --text-secondary: #4A4E69;
     --text-muted: #7B7690;
 
-    --color-primary: #6D597A;
-    --color-primary-hover: #5A4867;
-    --color-accent: #B8A9C9;
-    --color-success: #6D597A;
+    --color-primary: #A53860;
+    --color-primary-hover: #450920;
+    --color-accent: #FFA5AB;
+    --color-success: #A53860;
     --color-danger: #C75C6A;
 
     --font-sans: 'Inter', system-ui, sans-serif;
