@@ -9,7 +9,7 @@ const ChatBox = ({ roomId }) => {
     const [isConnected, setIsConnected] = useState(false);
 
     useEffect(() => {
-        const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5001';
+        const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
         const socket = io(socketUrl, { transports: ['websocket', 'polling'] });
 
         socketRef.current = socket;
@@ -66,25 +66,25 @@ const ChatBox = ({ roomId }) => {
     };
 
     return (
-        <div className="bg-white border border-[#E7E7F3] rounded-2xl p-4 shadow-md text-[#2A2C24]">
+        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 shadow-md text-[#1E293B]">
             <div className="flex items-center justify-between mb-3">
                 <div>
                     <h2 className="text-sm font-bold">Study Room Chat</h2>
-                    <p className="text-xs text-[#575A4B]">Chat while you collaborate in this room.</p>
+                    <p className="text-xs text-[#64748B]">Chat while you collaborate in this room.</p>
                 </div>
                 <span className={`text-[11px] font-bold uppercase tracking-wider ${isConnected ? 'text-green-600' : 'text-slate-400'}`}>
                     {isConnected ? 'Live' : 'Offline'}
                 </span>
             </div>
 
-            <div className="h-52 overflow-y-auto rounded-2xl bg-[#F8F8FD] border border-[#E7E7F3] p-3 space-y-2 text-sm">
+            <div className="h-52 overflow-y-auto rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-2 text-sm">
                 {chatMessages.length === 0 ? (
-                    <div className="text-xs text-[#575A4B]/60">No messages yet. Start the conversation.</div>
+                    <div className="text-xs text-[#64748B]/60">No messages yet. Start the conversation.</div>
                 ) : (
                     chatMessages.map((msg, idx) => (
                         <div
                             key={`${msg.timestamp || idx}-${idx}`}
-                            className={`rounded-2xl p-2.5 max-w-[85%] ${msg.self ? 'bg-[#816C61]/10 border border-[#816C61]/20 ml-auto text-[#2A2C24]' : 'bg-white border border-[#E7E7F3] text-[#575A4B]'}`}
+                            className={`rounded-2xl p-2.5 max-w-[85%] ${msg.self ? 'bg-[#0F5A47]/10 border border-[#0F5A47]/20 ml-auto text-[#1E2229]' : 'bg-[#FFFFFF] border border-[#E6E4DF] text-[#535A66]'}`}
                         >
                             <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400 mb-1 font-semibold">
                                 <span>{msg.self ? 'You' : msg.sender || 'Student'}</span>
@@ -109,11 +109,11 @@ const ChatBox = ({ roomId }) => {
                         }
                     }}
                     placeholder="Type a message..."
-                    className="flex-1 rounded-2xl border border-[#E7E7F3] bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#816C61]"
+                    className="flex-1 rounded-2xl border border-[#E6E4DF] bg-[#FAF9F6] text-[#1E2229] placeholder-slate-400 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F5A47]"
                 />
                 <button
                     onClick={sendChatMessage}
-                    className="rounded-2xl bg-[#816C61] text-white px-4 py-2 text-sm font-bold hover:bg-[#575A4B] transition-colors cursor-pointer"
+                    className="rounded-2xl bg-[#0F5A47] text-white px-4 py-2 text-sm font-bold hover:bg-[#0A3E31] transition-colors cursor-pointer"
                 >
                     Send
                 </button>

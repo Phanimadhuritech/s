@@ -37,7 +37,7 @@ const styles = {
         height: '100vh',
         width: '100%',
         backgroundColor: '#2D3748', // Dark mode background
-        color: '#FAFAF8',
+        color: '#F5F7FA',
         fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif',
     },
     spinner: {

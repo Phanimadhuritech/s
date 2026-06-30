@@ -14,7 +14,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
     const lastPos = useRef({ x: 0, y: 0 });
     const chatEndRef = useRef(null);
 
-    const [color, setColor] = useState('#816C61');
+    const [color, setColor] = useState('#0F5A47');
     const [size, setSize] = useState(5);
     const [isEraser, setIsEraser] = useState(false);
     const [isConnected, setIsConnected] = useState(false);
@@ -22,11 +22,11 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
     const [currentPageId, setCurrentPageId] = useState(null);
 
     const colorPresets = [
-        { name: 'Primary Color', value: '#816C61' },
-        { name: 'Hover Color', value: '#575A4B' },
-        { name: 'Headings Dark', value: '#2A2C24' },
-        { name: 'Secondary Accent', value: '#A89B9D' },
-        { name: 'Main Background', value: '#CFCFEA' }
+        { name: 'Scholastic Sage', value: '#0F5A47' },
+        { name: 'Slate Dark', value: '#1E2229' },
+        { name: 'Emerald Green', value: '#15803D' },
+        { name: 'Crimson Red', value: '#C2410C' },
+        { name: 'Amber Orange', value: '#D97706' }
     ];
 
     const drawGridPattern = () => {
@@ -34,10 +34,10 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#FAFAF8';
+        ctx.fillStyle = '#FAF9F6';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.strokeStyle = 'rgba(198, 172, 143, 0.4)';
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.4)';
         ctx.lineWidth = 1;
 
         const gridSize = 40;
@@ -77,7 +77,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.lineTo(x1, y1);
-        ctx.strokeStyle = data.color;
+        ctx.strokeStyle = data.color || '#0F5A47';
         ctx.lineWidth = data.size;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -132,7 +132,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         const currentPos = getCoordinates(e);
-        const brushColor = isEraser ? '#FAFAF8' : color;
+        const brushColor = isEraser ? '#F5F7FA' : color;
 
         ctx.beginPath();
         ctx.moveTo(lastPos.current.x, lastPos.current.y);
@@ -173,7 +173,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
     };
 
     useEffect(() => {
-        const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5001';
+        const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
         const socket = io(socketUrl, {
             transports: ['websocket', 'polling'],
         });
@@ -260,14 +260,14 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
     }, []);
 
     return (
-        <div className="bg-white border border-[#E7E7F3] rounded-2xl p-4 sm:p-6 shadow-xl w-full flex flex-col space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#E6E4DF] rounded-2xl p-4 sm:p-6 shadow-xl w-full flex flex-col space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div>
-                    <h2 className="text-xl font-bold text-[#2A2C24] flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-[#1E293B] flex items-center gap-2">
                         🎨 Shared Collaboration Whiteboard
                     </h2>
-                    <p className="text-xs text-[#575A4B] mt-0.5">
-                        Room: <strong className="text-[#2A2C24] font-semibold">{roomId}</strong>
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                        Room: <strong className="text-[#1E293B] font-semibold">{roomId}</strong>
                     </p>
                 </div>
                 <div className="flex items-center space-x-2 flex-wrap">
@@ -277,7 +277,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                             clearLocalCanvas();
                             setCurrentPageId(e.target.value);
                         }}
-                        className="bg-[#F8F8FD] border border-[#E7E7F3] text-[#2A2C24] text-sm rounded px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#816C61] cursor-pointer"
+                        className="bg-[#FAF9F6] border border-[#E6E4DF] text-[#1E293B] text-sm rounded px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0F5A47] cursor-pointer"
                     >
                         {pages.map((p) => (
                             <option key={p.pageId} value={p.pageId}>
@@ -296,7 +296,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                                 console.error('Failed to create page:', err);
                             }
                         }}
-                        className="px-3 py-1 bg-[#816C61] hover:bg-[#575A4B] text-white rounded text-sm font-semibold transition-colors cursor-pointer"
+                        className="px-3 py-1 bg-[#0F5A47] hover:bg-[#0A3E31] text-white rounded text-sm font-semibold transition-colors cursor-pointer"
                     >
                         + New Page
                     </button>
@@ -331,13 +331,13 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                 </div>
                 <div className="flex items-center space-x-2">
                     <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500 animate-pulse' : 'bg-slate-400'}`} />
-                    <span className="text-xs text-[#575A4B] font-bold">
+                    <span className="text-xs text-[#64748B] font-bold">
                         {isConnected ? 'Sync Connected' : 'Connecting Sync...'}
                     </span>
                 </div>
             </div>
 
-            <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-white border border-[#E7E7F3] shadow-inner">
+            <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-[#FFFFFF] border border-[#E6E4DF] shadow-inner">
                 <canvas
                     ref={canvasRef}
                     onMouseDown={startDrawing}
@@ -351,9 +351,9 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                 />
             </div>
 
-            <div className="bg-[#F8F8FD] border border-[#E7E7F3] rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="bg-[#FAF9F6] border border-[#E6E4DF] rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xs font-bold text-[#575A4B] uppercase tracking-wider mr-1">
+                    <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider mr-1">
                         Brush Colors:
                     </span>
                     {colorPresets.map((preset, idx) => (
@@ -364,7 +364,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                                 setIsEraser(false);
                             }}
                             className={`w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer ${color === preset.value && !isEraser
-                                ? 'scale-110 border-white shadow-lg'
+                                ? 'scale-110 border-[#FFFFFF] shadow-lg'
                                 : 'border-slate-300'
                                 }`}
                             style={{ backgroundColor: preset.value }}
@@ -374,7 +374,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
 
                     {/* Custom RGB Color Picker */}
                     <div className="flex items-center gap-1.5 ml-2 border-l border-slate-200 pl-3">
-                        <span className="text-xs font-bold text-[#575A4B] uppercase tracking-wider mr-1">
+                        <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider mr-1">
                             Custom:
                         </span>
                         <input
@@ -384,24 +384,24 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                                 setColor(e.target.value);
                                 setIsEraser(false);
                             }}
-                            className="w-8 h-8 rounded-lg cursor-pointer border border-[#E7E7F3] p-0.5 bg-transparent transition-transform hover:scale-105"
+                            className="w-8 h-8 rounded-lg cursor-pointer border border-[#E6E4DF] p-0.5 bg-transparent transition-transform hover:scale-105"
                             title="Choose custom color"
                         />
                     </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-5 w-full md:w-auto justify-between md:justify-start">
-                    <div className="flex items-center bg-[#CFCFEA]/50 border border-[#E7E7F3] rounded-lg p-0.5 space-x-1">
+                    <div className="flex items-center bg-[#FAF9F6]/50 border border-[#E6E4DF] rounded-lg p-0.5 space-x-1">
                         <button
                             onClick={() => setIsEraser(false)}
-                            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer ${!isEraser ? 'bg-[#816C61] text-white shadow-sm' : 'text-[#575A4B] hover:text-[#2A2C24]'
+                            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer ${!isEraser ? 'bg-[#0F5A47] text-white shadow-sm' : 'text-[#64748B] hover:text-[#1E293B]'
                                 }`}
                         >
                             ✏️ Pen
                         </button>
                         <button
                             onClick={() => setIsEraser(true)}
-                            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer ${isEraser ? 'bg-[#816C61] text-white shadow-sm' : 'text-[#575A4B] hover:text-[#2A2C24]'
+                            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer ${isEraser ? 'bg-[#0F5A47] text-white shadow-sm' : 'text-[#64748B] hover:text-[#1E293B]'
                                 }`}
                         >
                             🧽 Eraser
@@ -409,7 +409,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                     </div>
 
                     <div className="flex items-center space-x-3 flex-1 md:flex-none">
-                        <span className="text-xs font-bold text-[#575A4B] uppercase tracking-wider">
+                        <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
                             Size:
                         </span>
                         <input
@@ -418,9 +418,9 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                             max="25"
                             value={size}
                             onChange={(e) => setSize(parseInt(e.target.value, 10))}
-                            className="w-24 md:w-32 accent-[#816C61] cursor-pointer h-1.5 bg-[#CFCFEA]/50 rounded-lg appearance-none"
+                            className="w-24 md:w-32 accent-[#0F5A47] cursor-pointer h-1.5 bg-[#FAF9F6] rounded-lg appearance-none"
                         />
-                        <span className="text-xs text-[#575A4B] font-mono font-bold w-6">
+                        <span className="text-xs text-[#64748B] font-mono font-bold w-6">
                             {size}px
                         </span>
                     </div>
@@ -429,7 +429,7 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
                 <div className="flex space-x-2">
                     <button
                         onClick={handleClearCanvas}
-                        className="px-4 py-2 border border-[#816C61] bg-white text-[#816C61] hover:bg-[#CFCFEA] rounded-lg text-xs font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+                        className="px-4 py-2 border border-[#0F5A47] bg-[#FFFFFF] text-[#0F5A47] hover:bg-[#EFF7F4] rounded-lg text-xs font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
                         title="Clear whiteboard for everyone in the room"
                     >
                         🗑️ Clear Canvas
@@ -442,4 +442,3 @@ const Whiteboard = ({ roomId = 'general-whiteboard' }) => {
 };
 
 export default Whiteboard;
-

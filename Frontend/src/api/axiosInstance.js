@@ -3,7 +3,7 @@ import axios from 'axios';
 // Create an Axios instance with a base URL
 // The base URL can be configured via environment variables for different environments
 const API = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001/api',
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
 });
 
 // Request interceptor to automatically attach the JWT token to headers

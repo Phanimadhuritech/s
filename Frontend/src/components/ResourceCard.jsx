@@ -6,7 +6,7 @@ const getFullFileUrl = (url) => {
     if (url.startsWith('http://') || url.startsWith('https://')) {
         return url;
     }
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
     const baseUrl = apiUrl.replace('/api', '');
     return `${baseUrl}${url}`;
 };
@@ -44,34 +44,34 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
         if (lowerType.includes('pdf')) {
             return {
                 icon: '📄',
-                color: 'bg-[#816C61] text-white border-[#816C61]',
+                color: 'bg-[#0F5A47] text-white border-[#0F5A47]',
                 badge: 'PDF'
             };
         }
         if (lowerType.includes('doc') || lowerType.includes('docx') || lowerType.includes('txt')) {
             return {
                 icon: '📝',
-                color: 'bg-[#575A4B] text-white border-[#575A4B]',
+                color: 'bg-[#64748B] text-white border-[#64748B]',
                 badge: 'DOC'
             };
         }
         if (lowerType.includes('png') || lowerType.includes('jpg') || lowerType.includes('jpeg') || lowerType.includes('webp')) {
             return {
                 icon: '🖼️',
-                color: 'bg-[#2A2C24] text-white border-[#2A2C24]',
+                color: 'bg-[#1E293B] text-[#FFFFFF] border-[#1E293B]',
                 badge: 'IMG'
             };
         }
         if (lowerType.includes('zip') || lowerType.includes('rar') || lowerType.includes('tar')) {
             return {
                 icon: '📦',
-                color: 'bg-[#CFCFEA] text-[#2A2C24] border-[#CFCFEA]',
+                color: 'bg-[#1E293B] text-[#FFFFFF] border-[#1E293B]',
                 badge: 'ZIP'
             };
         }
         return {
             icon: '📁',
-            color: 'bg-[#CFCFEA] text-[#2A2C24] border-[#CFCFEA]',
+            color: 'bg-[#1E293B] text-[#FFFFFF] border-[#1E293B]',
             badge: 'FILE'
         };
     };
@@ -98,7 +98,7 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
     const isOwner = userId && (uploadedBy._id === userId || uploadedBy.id === userId);
 
     return (
-        <div className="bg-[#A89B9D] border border-slate-300/10 hover:border-[#816C61]/40 rounded-xl p-5 shadow-sm hover:shadow transition-all duration-200 flex flex-col justify-between">
+        <div className="bg-[#FFFFFF] border border-[#E6E4DF] hover:border-[#0F5A47]/40 rounded-xl p-5 shadow-sm hover:shadow transition-all duration-200 flex flex-col justify-between">
             <div>
                 {/* Header: File Icon & Action Badges */}
                 <div className="flex justify-between items-start mb-4">
@@ -106,13 +106,13 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
                         {fileMeta.icon}
                     </div>
                     <div className="flex space-x-2">
-                        <span className="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-white/20 border border-white/30 text-[#2A2C24]">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[#FFFFFF]/20 border border-[#FFFFFF]/30 text-[#1E293B]">
                             {fileMeta.badge}
                         </span>
                         {isOwner && onDelete && (
                             <button
                                 onClick={() => onDelete(_id)}
-                                className="p-1 text-[#2A2C24]/60 hover:text-red-700 hover:bg-red-50/20 rounded transition-colors cursor-pointer"
+                                className="p-1 text-[#1E293B]/60 hover:text-red-700 hover:bg-red-50/20 rounded transition-colors cursor-pointer"
                                 title="Delete Resource"
                             >
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -124,10 +124,10 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
                 </div>
 
                 {/* Title and Description */}
-                <h3 className="text-lg font-bold text-[#2A2C24] line-clamp-1 mb-2" title={title}>
+                <h3 className="text-lg font-bold text-[#1E293B] line-clamp-1 mb-2" title={title}>
                     {title}
                 </h3>
-                <p className="text-sm text-[#2A2C24]/90 line-clamp-2 mb-4 leading-relaxed h-10">
+                <p className="text-sm text-[#1E293B]/90 line-clamp-2 mb-4 leading-relaxed h-10">
                     {description || 'No description provided.'}
                 </p>
 
@@ -136,13 +136,13 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
                     {tags.slice(0, 3).map((tag, index) => (
                         <span
                             key={index}
-                            className="text-[11px] font-bold bg-[#CFCFEA]/40 text-[#2A2C24] border border-[#CFCFEA]/60 px-2.5 py-0.5 rounded-full"
+                            className="text-[11px] font-bold bg-[#D9E8E5] text-[#1E293B] border border-[#C9DDD9] px-2.5 py-0.5 rounded-full"
                         >
                             #{tag}
                         </span>
                     ))}
                     {tags.length > 3 && (
-                        <span className="text-[11px] text-[#2A2C24]/80 px-1 py-0.5">
+                        <span className="text-[11px] text-[#1E293B]/80 px-1 py-0.5">
                             +{tags.length - 3} more
                         </span>
                     )}
@@ -151,33 +151,33 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
 
             {/* Footer details: Metadata, Votes, Actions */}
             <div className="border-t border-slate-300/35 pt-4 mt-2">
-                <div className="flex items-center justify-between text-xs text-[#2A2C24]/80 mb-3">
+                <div className="flex items-center justify-between text-xs text-[#1E293B]/80 mb-3">
                     <span className="truncate max-w-[120px]">
-                        By <strong className="text-[#2A2C24] font-bold">{uploadedBy.name || 'Anonymous'}</strong>
+                        By <strong className="text-[#1E293B] font-bold">{uploadedBy.name || 'Anonymous'}</strong>
                     </span>
                     <span>{formatDate(createdAt)}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
                     {/* Voting section */}
-                    <div className="flex items-center bg-white/20 border border-white/30 rounded-lg p-0.5 space-x-1">
+                    <div className="flex items-center bg-[#FAF9F6] border border-[#E6E4DF] rounded-lg p-0.5 space-x-1">
                         <button
                             onClick={() => onVote && onVote(_id, 'upvote')}
                             className={`px-2 py-1 rounded transition-colors flex items-center space-x-1 cursor-pointer ${hasUpvoted
-                                ? 'text-white bg-[#816C61]'
-                                : 'text-[#2A2C24]/80 hover:text-[#2A2C24] hover:bg-white/20'
+                                ? 'text-white bg-[#0F5A47]'
+                                : 'text-[#535A66] hover:text-[#0F5A47] hover:bg-slate-100'
                                 }`}
                             title="Upvote"
                         >
                             <span>👍</span>
                             <span className="font-semibold text-[11px]">{upvotes.length}</span>
                         </button>
-                        <span className="text-[#2A2C24]/30">|</span>
+                        <span className="text-slate-300">|</span>
                         <button
                             onClick={() => onVote && onVote(_id, 'downvote')}
                             className={`px-2 py-1 rounded transition-colors flex items-center space-x-1 cursor-pointer ${hasDownvoted
-                                ? 'text-white bg-[#575A4B]'
-                                : 'text-[#2A2C24]/80 hover:text-[#2A2C24] hover:bg-white/20'
+                                ? 'text-white bg-slate-500'
+                                : 'text-[#535A66] hover:text-red-500 hover:bg-slate-100'
                                 }`}
                             title="Downvote"
                         >
@@ -192,7 +192,7 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
                             href={getFullFileUrl(fileUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center space-x-1 text-xs font-bold bg-[#816C61] hover:bg-[#575A4B] text-white px-3 py-1.5 rounded-lg shadow-sm hover:shadow transition-colors"
+                            className="inline-flex items-center space-x-1 text-xs font-bold bg-[#0F5A47] hover:bg-[#0A3E31] text-white px-3 py-1.5 rounded-lg shadow-sm hover:shadow transition-colors"
                         >
                             <span>View File</span>
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -200,7 +200,7 @@ const ResourceCard = ({ resource, onVote, onDelete }) => {
                             </svg>
                         </a>
                     ) : (
-                        <span className="text-xs text-[#2A2C24]/50 italic">No File Link</span>
+                        <span className="text-xs text-[#1E293B]/50 italic">No File Link</span>
                     )}
                 </div>
             </div>

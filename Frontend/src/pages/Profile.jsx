@@ -74,31 +74,31 @@ const Profile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#CFCFEA] flex flex-col">
+        <div className="min-h-screen bg-[#FAF9F6] flex flex-col">
             <Navbar />
 
             <main className="max-w-7xl mx-auto px-4 pt-28 pb-8 sm:px-6 lg:px-8 flex-1 w-full space-y-8">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[#2A2C24]">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
                         My Profile
                     </h1>
-                    <p className="text-xs sm:text-sm text-[#575A4B] mt-1 font-semibold">
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-semibold">
                         Manage your account information and view your shared study files.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Left Column: Account Details Card */}
-                    <div className="bg-white border border-[#E7E7F3] rounded-2xl p-6 sm:p-8 space-y-6 shadow-md h-fit">
+                    <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-6 shadow-md h-fit">
                         <div className="flex flex-col items-center text-center space-y-4">
                             {/* Profile Avatar */}
-                            <div className="w-20 h-20 rounded-full bg-[#816C61] border-4 border-[#CFCFEA] flex items-center justify-center text-white font-bold text-3xl shadow-md">
+                            <div className="w-20 h-20 rounded-full bg-[#0F5A47] border-4 border-white flex items-center justify-center text-white font-bold text-3xl shadow-md">
                                 {user?.name ? user.name[0].toUpperCase() : 'U'}
                             </div>
                             
                             <div>
-                                <h2 className="text-xl font-bold text-[#2A2C24]">{user?.name}</h2>
-                                <span className="text-xs font-bold text-[#575A4B] uppercase tracking-wider bg-[#A89B9D]/20 border border-[#A89B9D]/30 px-2.5 py-0.5 rounded-full mt-1.5 inline-block">
+                                <h2 className="text-xl font-bold text-[#1E293B]">{user?.name}</h2>
+                                <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider bg-[#FFFFFF]/20 border border-[#FFFFFF]/30 px-2.5 py-0.5 rounded-full mt-1.5 inline-block">
                                     Student Account
                                 </span>
                             </div>
@@ -107,20 +107,20 @@ const Profile = () => {
                         {/* Details list */}
                         <div className="border-t border-slate-100 pt-5 space-y-4 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-[#575A4B] font-medium">Email Address:</span>
-                                <span className="text-[#2A2C24] font-bold truncate max-w-[200px]" title={user?.email}>
+                                <span className="text-[#64748B] font-medium">Email Address:</span>
+                                <span className="text-[#1E293B] font-bold truncate max-w-[200px]" title={user?.email}>
                                     {user?.email}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-[#575A4B] font-medium">Joined Date:</span>
-                                <span className="text-[#2A2C24] font-bold">
+                                <span className="text-[#64748B] font-medium">Joined Date:</span>
+                                <span className="text-[#1E293B] font-bold">
                                     {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-[#575A4B] font-medium">Submissions:</span>
-                                <span className="text-[#2A2C24] font-bold">{userResources.length} files</span>
+                                <span className="text-[#64748B] font-medium">Submissions:</span>
+                                <span className="text-[#1E293B] font-bold">{userResources.length} files</span>
                             </div>
                         </div>
 
@@ -128,7 +128,7 @@ const Profile = () => {
                         <div className="pt-2">
                             <button
                                 onClick={logout}
-                                className="w-full text-center px-4 py-2.5 border border-[#816C61] bg-white text-[#816C61] hover:bg-[#CFCFEA] rounded-lg text-sm font-bold transition-colors cursor-pointer shadow-sm"
+                                className="w-full text-center px-4 py-2.5 border border-[#0F5A47] bg-[#FFFFFF] text-[#0F5A47] hover:bg-[#EFF7F4] rounded-lg text-sm font-bold transition-colors cursor-pointer shadow-sm"
                             >
                                 Sign Out Account
                             </button>
@@ -137,7 +137,7 @@ const Profile = () => {
 
                     {/* Right Column: User Uploaded Resources List */}
                     <div className="lg:col-span-2 space-y-4">
-                        <h2 className="text-lg font-bold text-[#2A2C24] flex items-center gap-2">
+                        <h2 className="text-lg font-bold text-[#1E293B] flex items-center gap-2">
                             📂 My Shared Resources ({userResources.length})
                         </h2>
 
@@ -149,13 +149,13 @@ const Profile = () => {
 
                         {loading ? (
                             <div className="flex justify-center items-center py-20">
-                                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#816C61]" />
+                                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#0F5A47]" />
                             </div>
                         ) : userResources.length === 0 ? (
-                            <div className="bg-white border border-[#E7E7F3] rounded-2xl py-16 px-4 text-center shadow-md">
+                            <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl py-16 px-4 text-center shadow-md">
                                 <span className="text-4xl block mb-4">📁</span>
-                                <h3 className="text-base font-bold text-[#2A2C24] mb-1">No uploads found</h3>
-                                <p className="text-xs text-[#575A4B] leading-relaxed max-w-xs mx-auto">
+                                <h3 className="text-base font-bold text-[#1E293B] mb-1">No uploads found</h3>
+                                <p className="text-xs text-[#64748B] leading-relaxed max-w-xs mx-auto">
                                     You haven't uploaded any study materials yet.
                                 </p>
                             </div>

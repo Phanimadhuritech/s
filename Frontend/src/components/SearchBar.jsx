@@ -46,7 +46,7 @@ const SearchBar = ({
     return (
         <form
             onSubmit={handleSubmit}
-            className="w-full bg-white border border-[#E7E7F3] rounded-xl p-3 shadow-md focus-within:border-[#816C61]/40 transition-all duration-200"
+            className="w-full bg-[#FFFFFF] border border-[#E6E4DF] rounded-xl p-3 shadow-md focus-within:border-[#0F5A47]/40 transition-all duration-200"
         >
             <div className="flex flex-col md:flex-row gap-3">
                 {/* Search Input Container */}
@@ -59,7 +59,7 @@ const SearchBar = ({
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={placeholder}
-                        className="w-full bg-[#F8F8FD] border border-[#E7E7F3] hover:border-[#816C61]/40 focus:border-[#816C61] text-[#2A2C24] placeholder-slate-400 rounded-lg pl-10 pr-10 py-2.5 text-sm focus:outline-none transition-colors"
+                        className="w-full bg-[#FAF9F6] border border-[#E6E4DF] hover:border-[#0F5A47]/40 focus:border-[#0F5A47] text-[#1E2229] placeholder-slate-400 rounded-lg pl-10 pr-10 py-2.5 text-sm focus:outline-none transition-colors"
                     />
 
                     {/* Clear Search Button */}
@@ -84,7 +84,7 @@ const SearchBar = ({
                         <select
                             value={selectedFilter}
                             onChange={(e) => setSelectedFilter(e.target.value)}
-                            className="bg-[#F8F8FD] border border-[#E7E7F3] text-[#575A4B] hover:text-[#2A2C24] px-3 py-2.5 rounded-lg text-sm focus:outline-none focus:border-[#816C61] cursor-pointer transition-colors w-full md:w-44"
+                            className="bg-[#FAF9F6] border border-[#E6E4DF] text-[#64748B] hover:text-[#1E2229] px-3 py-2.5 rounded-lg text-sm focus:outline-none focus:border-[#0F5A47] cursor-pointer transition-colors w-full md:w-44"
                         >
                             <option value="">All Categories</option>
                             {filterOptions.map((opt, i) => (
@@ -98,7 +98,7 @@ const SearchBar = ({
                     {/* Search Button */}
                     <button
                         type="submit"
-                        className="px-5 py-2.5 bg-[#816C61] hover:bg-[#575A4B] text-white rounded-lg text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+                        className="px-5 py-2.5 bg-[#0F5A47] hover:bg-[#0A3E31] text-white rounded-lg text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shadow-sm"
                     >
                         Search
                     </button>
@@ -109,4 +109,3 @@ const SearchBar = ({
 };
 
 export default SearchBar;
-

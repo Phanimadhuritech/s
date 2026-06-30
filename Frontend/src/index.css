@@ -2,14 +2,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navbar: #A53860;
-  --color-hero: #F9DBBD;
-  --color-primary: #A53860;
-  --color-hover: #450920;
-  --color-link: #DA627D;
-  --color-badge: #FFA5AB;
-  --color-footer: #450920;
-  --color-primary-hover: #450920;
+  --color-navbar: #0F5A47;
+  --color-hero: #EFF7F4;
+  --color-primary: #0F5A47;
+  --color-hover: #0A3E31;
+  --color-link: #535A66;
+  --color-badge: #EFF7F4;
+  --color-footer: #152B24;
+  --color-primary-hover: #0A3E31;
 }
 
 /* Custom Styles */

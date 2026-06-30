@@ -12,7 +12,7 @@ const NotFound = () => {
     const { user } = useAuth();
 
     return (
-        <div className="min-h-screen bg-[#FAFAF8] flex flex-col">
+        <div className="min-h-screen bg-[#F5F7FA] flex flex-col">
             <Navbar />
 
             {/* Error Content */}
@@ -22,7 +22,7 @@ const NotFound = () => {
                 <div className="space-y-6 max-w-md bg-[#2D3748] border border-[#8CA88C] p-8 sm:p-10 rounded-2xl shadow-2xl relative z-10">
                     <span className="text-6xl block mb-2">🔍</span>
                     
-                    <h1 className="text-4xl sm:text-5xl font-extrabold text-[#FAFAF8] tracking-tight">
+                    <h1 className="text-4xl sm:text-5xl font-extrabold text-[#F5F7FA] tracking-tight">
                         404
                     </h1>
                     
@@ -38,14 +38,14 @@ const NotFound = () => {
                         {user ? (
                             <Link
                                 to="/dashboard"
-                                className="inline-block px-6 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#FAFAF8] rounded-lg text-sm font-semibold transition-colors shadow shadow-[#FAFAF8]/20"
+                                className="inline-block px-6 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#F5F7FA] rounded-lg text-sm font-semibold transition-colors shadow shadow-[#F5F7FA]/20"
                             >
                                 Return to Dashboard
                             </Link>
                         ) : (
                             <Link
                                 to="/"
-                                className="inline-block px-6 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#FAFAF8] rounded-lg text-sm font-semibold transition-colors shadow shadow-[#FAFAF8]/20"
+                                className="inline-block px-6 py-2.5 bg-[#8CA88C] hover:bg-[#2D3748] text-[#F5F7FA] rounded-lg text-sm font-semibold transition-colors shadow shadow-[#F5F7FA]/20"
                             >
                                 Return Home
                             </Link>

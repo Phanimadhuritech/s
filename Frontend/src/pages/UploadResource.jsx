@@ -105,20 +105,20 @@ const UploadResource = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#CFCFEA] flex flex-col">
+        <div className="min-h-screen bg-[#FAF9F6] flex flex-col">
             <Navbar />
 
             <main className="max-w-3xl mx-auto px-4 pt-28 pb-8 sm:px-6 lg:px-8 flex-1 w-full space-y-6">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[#2A2C24]">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
                         Share Study Resource
                     </h1>
-                    <p className="text-xs sm:text-sm text-[#575A4B] mt-1 font-semibold">
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-semibold">
                         Upload lecture slides, notes, assignments, or cheatsheets to share with other students.
                     </p>
                 </div>
 
-                <div className="bg-white border border-[#E7E7F3] rounded-2xl p-6 sm:p-8 shadow-md">
+                <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-md">
 
                     {error && (
                         <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
@@ -135,7 +135,7 @@ const UploadResource = () => {
                     <form onSubmit={handleSubmit} className="space-y-6">
                         {/* Title Input */}
                         <div>
-                            <label htmlFor="title" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                            <label htmlFor="title" className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                 Resource Title
                             </label>
                             <input
@@ -145,13 +145,13 @@ const UploadResource = () => {
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="e.g. Midterm 1 Cheatsheet (Algorithms & Data Structures)"
                                 disabled={loading}
-                                className="w-full px-3.5 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] text-sm disabled:opacity-5 transition-colors"
+                                className="w-full px-3.5 py-3 border border-[#E6E4DF] rounded-lg bg-[#FAF9F6] text-[#1E2229] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F5A47] focus:border-[#0F5A47] text-sm disabled:opacity-5 transition-colors"
                             />
                         </div>
 
                         {/* Description Input */}
                         <div>
-                            <label htmlFor="description" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                            <label htmlFor="description" className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                 Description
                             </label>
                             <textarea
@@ -161,7 +161,7 @@ const UploadResource = () => {
                                 placeholder="Give a brief summary of the contents, topics covered, or class details..."
                                 rows="3"
                                 disabled={loading}
-                                className="w-full px-3.5 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] text-sm disabled:opacity-5 transition-colors"
+                                className="w-full px-3.5 py-3 border border-[#E6E4DF] rounded-lg bg-[#FAF9F6] text-[#1E2229] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F5A47] focus:border-[#0F5A47] text-sm disabled:opacity-5 transition-colors"
                             />
                         </div>
 
@@ -169,14 +169,14 @@ const UploadResource = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Option A: Direct File Upload */}
                             <div>
-                                <label className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                                <label className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                     Option A: Upload File
                                 </label>
                                 <div className="flex items-center justify-center w-full">
-                                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-[#E7E7F3] border-dashed rounded-lg cursor-pointer bg-[#F8F8FD] hover:bg-[#CFCFEA]/45 hover:border-[#816C61] transition-colors">
+                                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-[#E6E4DF] border-dashed rounded-lg cursor-pointer bg-[#FAF9F6] hover:bg-[#EFF7F4]/65 hover:border-[#0F5A47] transition-colors">
                                         <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                             <span className="text-2xl mb-2">📁</span>
-                                            <p className="text-xs text-[#575A4B] font-semibold truncate max-w-[200px]">
+                                            <p className="text-xs text-[#64748B] font-semibold truncate max-w-[200px]">
                                                 {localFile ? localFile.name : 'Select local file'}
                                             </p>
                                         </div>
@@ -192,7 +192,7 @@ const UploadResource = () => {
 
                             {/* Option B: External File Link */}
                             <div>
-                                <label htmlFor="fileUrl" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                                <label htmlFor="fileUrl" className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                     Option B: External File Link
                                 </label>
                                 <div className="h-32 flex flex-col justify-between">
@@ -206,9 +206,9 @@ const UploadResource = () => {
                                         }}
                                         placeholder="e.g. https://drive.google.com/..."
                                         disabled={loading || !!localFile}
-                                        className="w-full px-3.5 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] text-sm disabled:opacity-30 transition-colors"
+                                        className="w-full px-3.5 py-3 border border-[#E6E4DF] rounded-lg bg-[#FAF9F6] text-[#1E2229] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F5A47] focus:border-[#0F5A47] text-sm disabled:opacity-30 transition-colors"
                                     />
-                                    <p className="text-[11px] text-[#575A4B] leading-normal">
+                                    <p className="text-[11px] text-[#64748B] leading-normal">
                                         Use Option B if your file is larger than 10MB or stored on cloud services like Google Drive, Dropbox, or OneDrive. Make sure permissions are set to public!
                                     </p>
                                 </div>
@@ -219,7 +219,7 @@ const UploadResource = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* File Type Selection */}
                             <div>
-                                <label htmlFor="fileType" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                                <label htmlFor="fileType" className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                     File Type / Extension
                                 </label>
                                 <select
@@ -227,7 +227,7 @@ const UploadResource = () => {
                                     value={fileType}
                                     onChange={(e) => setFileType(e.target.value)}
                                     disabled={loading}
-                                    className="w-full px-3.5 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] text-sm cursor-pointer transition-colors"
+                                    className="w-full px-3.5 py-3 border border-[#E6E4DF] rounded-lg bg-[#FAF9F6] text-[#1E2229] focus:outline-none focus:ring-2 focus:ring-[#0F5A47] focus:border-[#0F5A47] text-sm cursor-pointer transition-colors"
                                 >
                                     <option value="pdf">PDF Document</option>
                                     <option value="docx">Word/Txt Document</option>
@@ -239,7 +239,7 @@ const UploadResource = () => {
 
                             {/* Tags Input */}
                             <div>
-                                <label htmlFor="tags" className="block text-xs font-bold text-[#575A4B] uppercase tracking-wider mb-2">
+                                <label htmlFor="tags" className="block text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
                                     Tags (Comma Separated)
                                 </label>
                                 <input
@@ -249,7 +249,7 @@ const UploadResource = () => {
                                     onChange={(e) => setTags(e.target.value)}
                                     placeholder="e.g. math, cs101, notes, study-guide"
                                     disabled={loading}
-                                    className="w-full px-3.5 py-3 border border-[#E7E7F3] rounded-lg bg-[#F8F8FD] text-[#2A2C24] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#816C61] focus:border-[#816C61] text-sm disabled:opacity-5 transition-colors"
+                                    className="w-full px-3.5 py-3 border border-[#E6E4DF] rounded-lg bg-[#FAF9F6] text-[#1E2229] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F5A47] focus:border-[#0F5A47] text-sm disabled:opacity-5 transition-colors"
                                 />
                             </div>
                         </div>
@@ -260,18 +260,18 @@ const UploadResource = () => {
                                 type="button"
                                 onClick={() => navigate('/resources')}
                                 disabled={loading}
-                                className="px-4 py-2 border border-[#816C61] bg-white text-[#816C61] hover:bg-[#CFCFEA] rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50 transition-colors"
+                                className="px-4 py-2 border border-[#0F5A47] bg-[#FFFFFF] text-[#0F5A47] hover:bg-[#EFF7F4] rounded-lg text-sm font-bold cursor-pointer disabled:opacity-50 transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="px-5 py-2.5 bg-[#816C61] hover:bg-[#575A4B] text-white rounded-lg text-sm font-bold transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                                className="px-5 py-2.5 bg-[#0F5A47] hover:bg-[#0A3E31] text-white rounded-lg text-sm font-bold transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center gap-2"
                             >
                                 {loading ? (
                                     <>
-                                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white" />
+                                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-[#FFFFFF]" />
                                         <span>Uploading...</span>
                                     </>
                                 ) : (

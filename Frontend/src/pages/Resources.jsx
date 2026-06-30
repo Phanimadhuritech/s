@@ -116,7 +116,7 @@ const Resources = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#CFCFEA] flex flex-col">
+        <div className="min-h-screen bg-[#FAF9F6] flex flex-col">
             <Navbar />
 
             <main className="max-w-7xl mx-auto px-4 pt-28 pb-8 sm:px-6 lg:px-8 flex-1 w-full space-y-6">
@@ -124,10 +124,10 @@ const Resources = () => {
                 {/* Header title */}
                 <div className="flex justify-between items-center">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-[#2A2C24]">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
                             Study Resource Vault
                         </h1>
-                        <p className="text-xs sm:text-sm text-[#575A4B] mt-1 font-semibold">
+                        <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-semibold">
                             Browse, search, and download peer-submitted textbooks, guides, and cheatsheets.
                         </p>
                     </div>
@@ -149,13 +149,13 @@ const Resources = () => {
                 {/* Grid List Section */}
                 {loading ? (
                     <div className="flex justify-center items-center py-24">
-                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#816C61]" />
+                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#0F5A47]" />
                     </div>
                 ) : filteredResources.length === 0 ? (
-                    <div className="bg-white border border-[#E7E7F3] rounded-2xl py-20 px-4 text-center max-w-xl mx-auto mt-6 shadow-md">
+                    <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl py-20 px-4 text-center max-w-xl mx-auto mt-6 shadow-md">
                         <span className="text-4xl block mb-4">📂</span>
-                        <h3 className="text-lg font-bold text-[#2A2C24] mb-1">No Resources Found</h3>
-                        <p className="text-sm text-[#575A4B] leading-relaxed max-w-xs mx-auto">
+                        <h3 className="text-lg font-bold text-[#1E293B] mb-1">No Resources Found</h3>
+                        <p className="text-sm text-[#64748B] leading-relaxed max-w-xs mx-auto">
                             We couldn't find any resources matching your search queries. Try adjusting your query or category filters.
                         </p>
                     </div>
@@ -179,4 +179,3 @@ const Resources = () => {
 };
 
 export default Resources;
-
